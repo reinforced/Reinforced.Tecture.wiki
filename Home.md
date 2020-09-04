@@ -16,7 +16,7 @@ How to write code with Tecture and implement required functionality.
  - [[Commands]]: a way to perform exact action on external system
 ## Integration
 How to use Tecture with your application
- - [[Tecture and Ioc|Ioc]]: how to propagate tecture access points through the IoC
+ - [[Tecture and IoC|IoC]]: how to propagate tecture access points through the IoC
  - [[Saving]]: how to apply changes on external systems
 ## Testing with Tecture
 Testing, workflow and informational capabilitites of Tecture are being explained here

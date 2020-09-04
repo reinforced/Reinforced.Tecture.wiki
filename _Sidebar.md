@@ -20,3 +20,7 @@
 # Customization and add-ons
  - [[How to create feature|How-to-create-feature]] 
  - [[How to implement runtime|How-to-implement-runtime]] 
+
+***
+
+Edit and proofread by [@fjord](https://github.com/fjod)

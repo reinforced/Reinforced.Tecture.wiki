@@ -1,8 +1,8 @@
 # The concept
 
-Service contains application logic. Logic is a sequence of computation that produce number of `To<Channel>.%something%` calls that enqueue [[commands]] into commands queue for later dispatching. In the scope of Tecture, business logic makes decisions about which commands to run on external systems. Logic is the the code that takes *user input*, reads *existing data* from channels and computes series of updates to be executed on external systems. 
+Service contains application logic. Logic is a sequence of computations that produce number of `To<Channel>.%something%` calls that enqueue [[commands]] into commands queue for further dispatching. In the scope of Tecture, business logic makes decisions about which commands to run on external systems. Logic is the the code that takes *user input*, reads *existing data* from channels and computes series of commands to be executed on external systems. 
 
-Example: service responsible for `Orders` has business logic method that takes `orderId` and sends to DB SQL code that calls stored procedure performing clearing.
+**Example:** service responsible for `Orders` has business logic method that takes `orderId` and sends to DB SQL code that calls stored procedure performing clearing.
 
 ```csharp
 public class Orders : TectureService<Order>, INoContext
@@ -36,7 +36,7 @@ Service can be invoked using `Do<_Service_>` method where `_Service_` is a *type
 - `ITecture` instance to invoke Tecture service from outer world. See [[integration|Ioc]] section in order to understand how to invoke your Tecture service, e.g. from your ASP.NET MVC application
 - Also `Do<>` method exists withing each service. Its purpose is to allow inter-communication between services (to invoke one service from another).
 
-Example: invoking one service from another service:
+**Example:** invoking one service from another service:
 
 ```csharp
 public class B : TectureService<Blueprint>, INoContext
@@ -57,7 +57,7 @@ public class A : TectureService<Blueprint>, INoContext
 }
 ```
 
-Example: calling service from ITecture injected into web application (see [[integration|Ioc]] section for details)
+**Example:** calling service from ITecture injected into web application (see [[integration|Ioc]] section for details)
 
 ```csharp
 public class OrdersController : ApiController

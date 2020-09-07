@@ -10,8 +10,8 @@ Technically command is an instance of class inherited from `CommandBase`. Good t
 
 Example: this piece of logic code
 ```csharp
-To<Db>.Add(new Product() { Name = "test1" });
-To<Db>.Add(new Product() { Name = "test2" });
+To<Db>().Add(new Product() { Name = "test1" });
+To<Db>().Add(new Product() { Name = "test2" });
 ```
 
 does not actually run addition. It just tells Tecture to remember these addition and execute them on [[saving]] stage sequentially, one after another.

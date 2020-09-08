@@ -1,8 +1,8 @@
 # The concept
 
-Channel is intrinsic Tecture abstraction. Technically it wont be instantiated. In fact, Tecture needs channel just for its type metadata. 
+Channel is a core abstraction in Tecture. It is a defined as a marker interface and will never be instantiated. Its primary purpose is to enable type based validation in compile time.
 
-The concept of channels can be understood as *reference to external system*. Logic in tecture is separated to [[commands]] and [[queries]], but they all have to be addressed to some channel. E.g.: `Db` channel will be used to address relational database for query or command purposes. 
+The meaning of channels can be understood as *reference to external system*. Logic in Tecture is separated to [[commands]] and [[queries]], but they all have to be addressed to some channel. E.g.: `Db` channel will be used to address relational database for query or command purposes. 
 
 # Defining channel
 

@@ -86,9 +86,7 @@ public class GoodEntity
 
 # DTOs
 
-DTOs are good. Use them. 
-
-The thing is that DTOs are not entities per se. They are containers for parameters of business logic methods:
+When writing service methods, prefer using DTOs instead of parameters. Note that DTOs are never used as entities, they are input data for your business logic.
 
 ## Bad
 ```csharp

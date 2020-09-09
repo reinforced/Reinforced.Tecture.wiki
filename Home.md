@@ -7,7 +7,7 @@ Enjoy!
 ## Basics
 Core concepts of Tecture getting explained
  - [[Channels]]: abstract type-bound external system delimiters
- - [[Features]]: defining the channel's functionality
+ - [[Aspects]]: defining the channel's functionality through aspects
  - [[Entities]]: common game rules regarding entities
 ## Writing code
 How to write code with Tecture and implement required functionality.
@@ -26,5 +26,5 @@ Testing, workflow and informational capabilitites of Tecture explained here
  - [[Create unit test|Unit-Test]]: combine test data with validation and get meaningful and lightweight unit tests that do not require infrastructure
 # Customization and add-ons
 Writing extensions for Tecture in order to best-fit your workflow
- - [[How to create feature|How-to-create-feature]]: protocol for creating feature for channel
- - [[How to implement runtime|How-to-implement-runtime]]: protocol for implementing channel features
+ - [[How to create aspect|How-to-create-aspect]]: protocol for creating aspect for channel
+ - [[How to implement runtime|How-to-implement-runtime]]: protocol for implementing channel aspects

@@ -1,7 +1,7 @@
 
 # Basics
  - [[Channels]]
- - [[Features]]
+ - [[Aspects]]
  - [[Entities]]
 # Writing code
  - [[Services]]
@@ -18,7 +18,7 @@
  - [[Generate validation|Generate-Validation]]
  - [[Create unit test|Unit-Test]]
 # Customization and add-ons
- - [[How to create feature|How-to-create-feature]] 
+ - [[How to create aspect|How-to-create-aspect]] 
  - [[How to implement runtime|How-to-implement-runtime]] 
 
 ***

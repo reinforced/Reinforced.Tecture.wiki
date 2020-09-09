@@ -1,8 +1,8 @@
 # The concept
 
-Runtime implements [[features]]. Single runtime may implement one or more features usually using some 3rd-party technology under the hood. Runtimes are being delivered by separate NuGet packages. Currently Tecture offers single runtime for [ORM](https://github.com/reinforced/Reinforced.Tecture/tree/master/Features/Reinforced.Tecture.Features.Orm) and [SqlStroke](https://github.com/reinforced/Reinforced.Tecture/tree/master/Features/Reinforced.Tecture.Features.SqlStroke) features based on [EntityFramework Core](https://docs.microsoft.com/en-us/ef/core/). This runtime is called [Reinforced.Tecture.Runtimes.EFCore](https://github.com/reinforced/Reinforced.Tecture/tree/master/Runtimes/Reinforced.Tecture.Runtimes.EFCore) and available as NuGet package. 
+Runtime implements [[aspects]]. Single runtime may implement one or more aspects usually using some 3rd-party technology under the hood. Runtimes are being delivered by separate NuGet packages. Currently Tecture offers single runtime for [ORM](https://github.com/reinforced/Reinforced.Tecture/tree/master/Aspects/Reinforced.Tecture.Aspects.Orm) and [DirectSql](https://github.com/reinforced/Reinforced.Tecture/tree/master/Aspects/Reinforced.Tecture.Aspects.DirectSql) aspects based on [EntityFramework Core](https://docs.microsoft.com/en-us/ef/core/). This runtime is called [Reinforced.Tecture.Runtimes.EFCore](https://github.com/reinforced/Reinforced.Tecture/tree/master/Runtimes/Reinforced.Tecture.Runtimes.EFCore) and available as NuGet package. 
 
-Keep in mind that runtime may contain dependencies on 3rd-party packages whether features usually do not. So in order to use EF.Core runtime, you have to install it:
+Keep in mind that runtime may contain dependencies on 3rd-party packages whether aspects usually do not. So in order to use EF.Core runtime, you have to install it:
 
 ```sh
 PM> Install-Package Reinforced.Tecture.Runtimes.EfCore
@@ -12,7 +12,7 @@ PM> Install-Package Reinforced.Tecture.Runtimes.EfCore
 
 Binding channels to exact runtime is pretty similar to typical IoC registration, but usually is much shorter.
 
-Runtimes are being connected to each channel according to features that they use. All the features used by channel must be fullfilled with runtimes when [[integrating|Ioc]] Tecture into your system. This can be done when you create `TectureBuilder` object as follows:
+Runtimes are being connected to each channel according to aspects that they use. All the aspects used by channel must be fullfilled with runtimes when [[integrating|Ioc]] Tecture into your system. This can be done when you create `TectureBuilder` object as follows:
 
 ```csharp
 var ld = new LazyDisposable<MyDbContext>(() => new MyDbContext());
@@ -23,7 +23,7 @@ tb.WithChannel<Db>(c =>
 	// these extensions are being supplied by runtime
 	c.UseEfCoreOrm(ld); 
 	c.UseEfCoreDirectSql(ld);
-	// of course, if Db does not implement necessary features, 
+	// of course, if Db does not implement necessary aspects, 
 	// this code produces compile-time error
 });
 

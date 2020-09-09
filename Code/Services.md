@@ -11,24 +11,57 @@ public class Orders : TectureService<Order>, INoContext
 
         public void DoClearing(int orderId)
         {
-            To<Db>().SqlStroke(()=>$"sp_exec DoClearing {orderId}");
+            To<Db>().DirectSql(()=>$"sp_exec DoClearing {orderId}");
         }
     }
 ```
 
-It is important to understand that `sp_exec ...` will **not** be executed immediately. `.SqlStroke` does not address database immediately. It just *enqueues the command* that will send this command to database after you call `ITecture.Save()`. See [[integration|Ioc]] section in order to understand where to trigger commands dispatching.
+It is important to understand that `sp_exec ...` will **not** be executed immediately. `.DirectSql` does not address database immediately. It just *enqueues the command* that will send this command to database after you call `ITecture.Save()`. See [[integration|Ioc]] section in order to understand where to trigger commands dispatching.
 
 # Defining service
 
-As you might have noticed, services are classes that inherit `TectureService<>` class. There are several noticable things in Tecture service:
+As you might have noticed, services are classes that inherit `TectureService<>` class. There are two noticable things in Tecture service:
 
 - **Private constructor**. It is mandatory. Without it you will get runtime exception. Tecture ensures its services not to be instantiated via `new` or any other method. **Warning!** This mechanism may change soon in favor of using internal-only created class;
-- **Type parameters**. Service may contain *up to 8* type parameters. It is presumed that you pass there types of your entities. It is needed to explicitly declare what entities are being *changed* by this service. E.g. method `.Add` of ORM feature will not allow you to create entities that are not listed in service's type parameters list. 
-- `INoContext` marker interface. **Warning!** This mechanism may change soon in favor of removing it entirely. For now just add it to all your Tecture services.
+- **Service tooling**. Service may contain *up to 8* type parameters. There you can pass up to 8 *toolings* provided by various aspects. Toolings themselves can be parametrized in order to allow or restrict particular aspect capabilities *within particular service*. Proper usage of service tooling will be controlled in compile-time.
 
-The limitation of *8 entities per service* is intentional. It is presumed that if you need to change more than 8 entities within one service - you are doing something wrong and your services need de-coupling.
+Aspects provide basic correctness checks supplying toolings for services. Aspects tend to be designed in a way to control your basic logic consistensy during compile time. Also they ensure predefined coding practices to be followed.
 
-Inheritance of Tecture services considered to be a bad practice. Avoid if possible.
+For example: ORM aspect has ability to add entities and, finally insert them into database. But it will not work until you specify addition tooling for service that uses this functionality. So aspect interfaces implemented by channel ensure that you will not insert entity into message queue or email (common system logic integrity). But service toolings ensure that you will not add `Products` from service that is working with `Orders`.
+
+Consider this example:
+
+```csharp
+//                                          |        T O O L I N G       |
+public class OrdersService : TectureService< Adds<Product>,Deletes<Order> >, INoContext
+{
+	private SeriousService() { }
+
+	public void DoBusinessLogic()
+	{
+		// reading is possible from everywhere without restrictions
+		var order = From<Db>().Get<Order>().ById(10);
+
+		// that one is also possible but only because
+		// we have specified in our service that it Adds<Product>
+		To<Db>().Add(new Product() {Name = "New one"});
+
+	
+		// and here we will get compile-time error
+		To<Db>().Add(new Order() {Name = "New one"});
+					// ^-- will not compile because service must parametrize Adds<Product,Order> or Modifies<Product,Order>
+
+		// and this is fine because service Deletes<Order>
+		To<Db>().Delete(order);
+	}
+}
+```
+
+By creating your own aspects you can control strictness of such checks and balance between coding speed and safety.
+
+The limitation of *8 toolings per service* is intentional. It is presumed that if you *make your service to carry more than 8 responsibilities* - you are probably doing something wrong. Your service has to be de-coupled because it becomes difficult to understand.
+
+Inheritance of Tecture services considered to be a bad practice. Avoid it if possible.
 
 # Invoking service
 

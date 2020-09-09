@@ -10,7 +10,7 @@ So your business logic becomes *dynamically self-explanatory* when run under dif
 
 # Command annotations
 
-Every [[feature|features]] method returns an instance of the command. `CommandBase` contains `Annotation` property and fluent method `.Annotate` that allows you to describe the semantic sense of what this command means and why we used the command in the first place.
+Every [[aspect|aspects]] method returns an instance of the command. `CommandBase` contains `Annotation` property and fluent method `.Annotate` that allows you to describe the semantic sense of what this command means and why we used the command in the first place.
 
 Example: we reduce tax fee rate if order subtotal is less than $1000
 
@@ -60,7 +60,7 @@ N. [COMMENT] order tax rate remains unchanged
 
 # Query descriptions
 
-Queries can be described using `.Describe` method. All the [[features]] must supply their own `.Describe` method implementation. That is how it works in ORM and SqlStroke features:
+Queries can be described using `.Describe` method. All the [[aspects]] must supply their own `.Describe` method implementation. That is how it works in ORM and DirectSql aspects:
 
 ```csharp
                                // here!

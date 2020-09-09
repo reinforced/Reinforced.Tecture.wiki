@@ -18,8 +18,8 @@ Trace t = _tecture.EndTrace();
 
 var output = t.GenerateUnitTest("MyBusinessCaseValidation", "Namespace.Of.My.Tests", g =>
             {
-                g.CheckOrm(); // <- generate checks for ORM commands supplied by ORM feature
-                g.CheckSql(); // <- generate checks for SqlStroke commands supplied by SqlStroke feature
+                g.CheckOrm(); // <- generate checks for ORM commands supplied by ORM aspect
+                g.CheckSql(); // <- generate checks for DirectSql commands supplied by DirectSql aspect
                 g.Basics(); // <- generate basic checks supplied by Tecture core
             });
 			
@@ -38,14 +38,14 @@ using System;
 using Reinforced.Tecture.Testing.Validation;
 using Reinforced.Tecture.Tracing;
 using Reinforced.Samples.ToyFactory.Logic.Warehouse.Entities;
-using Reinforced.Tecture.Features.Orm.Commands.Add;
+using Reinforced.Tecture.Aspects.Orm.Commands.Add;
 using Reinforced.Tecture.Tracing.Commands;
-using Reinforced.Tecture.Features.Orm.Commands.Update;
-using Reinforced.Tecture.Features.Orm.Commands.DeletePk;
-using static Reinforced.Tecture.Features.Orm.Testing.Checks.Add.AddChecks;
+using Reinforced.Tecture.Aspects.Orm.Commands.Update;
+using Reinforced.Tecture.Aspects.Orm.Commands.DeletePk;
+using static Reinforced.Tecture.Aspects.Orm.Testing.Checks.Add.AddChecks;
 using static Reinforced.Tecture.Testing.BuiltInChecks.CommonChecks;
-using static Reinforced.Tecture.Features.Orm.Testing.Checks.Update.UpdateChecks;
-using static Reinforced.Tecture.Features.Orm.Testing.Checks.DeletePk.DeletePKChecks;
+using static Reinforced.Tecture.Aspects.Orm.Testing.Checks.Update.UpdateChecks;
+using static Reinforced.Tecture.Aspects.Orm.Testing.Checks.DeletePk.DeletePKChecks;
 
 namespace Namespace.Of.My.Tests
 {
@@ -98,13 +98,13 @@ Validation class ensures that commands appear in described order and each comman
 
 # Checks
 
-Each command that is captured within the trace can be validated against number of *checks*. [[Features]] that supply available commands also supply checks and their descriptions for testing purposes. 
+Each command that is captured within the trace can be validated against number of *checks*. [[Aspects]] that supply available commands also supply checks and their descriptions for testing purposes. 
 
 Check is a class that inherits `CommandCheck<TCommand>`. It supplies command that will be validated as type parameter. Typical check overrides following `CommandCheck<>` methods:
 - `IsActuallyValid`: determines whether command actually passes check or not
 - `GetMessage`: obtains meaningful error message in case if check fails
 
-[Here is example of check](https://github.com/reinforced/Reinforced.Tecture/blob/master/Features/Reinforced.Tecture.Features.Orm/Testing/Checks/Add/AddPredicateCheck.cs) supplied by ORM feature that validates added entity with specified predicate (i.e. function that tell whether added entity is valid or not).
+[Here is example of check](https://github.com/reinforced/Reinforced.Tecture/blob/master/Aspects/Reinforced.Tecture.Aspects.Orm/Testing/Checks/Add/AddPredicateCheck.cs) supplied by ORM aspect that validates added entity with specified predicate (i.e. function that tell whether added entity is valid or not).
 
 # Checks descriptions
 
@@ -115,7 +115,7 @@ public static class AddChecks
 	public static AddPredicateCheck<T> Add<T>(Func<T, bool> predicate, string explanation) => new AddPredicateCheck<T>(predicate, explanation);
 }
 ```
-Check descriptions are intended to tell validation generator how to instantiate particular checks. [Here is example](https://github.com/reinforced/Reinforced.Tecture/blob/master/Features/Reinforced.Tecture.Features.Orm/Testing/Checks/Add/Descriptions.cs) description for `Add` command check from example above.
+Check descriptions are intended to tell validation generator how to instantiate particular checks. [Here is example](https://github.com/reinforced/Reinforced.Tecture/blob/master/Aspects/Reinforced.Tecture.Aspects.Orm/Testing/Checks/Add/Descriptions.cs) description for `Add` command check from example above.
 
-Finally, all the checks supplied by feature are [packed into single extension method](https://github.com/reinforced/Reinforced.Tecture/blob/master/Features/Reinforced.Tecture.Features.Orm/Testing/Checks/Extensions.cs) for `UnitTestGenerator` class, so it can be disassembled back. Therefore, you can select only particular checks that you need.
+Finally, all the checks supplied by aspect are [packed into single extension method](https://github.com/reinforced/Reinforced.Tecture/blob/master/Aspects/Reinforced.Tecture.Aspects.Orm/Testing/Checks/Extensions.cs) for `UnitTestGenerator` class, so it can be disassembled back. Therefore, you can select only particular checks that you need.
 

@@ -13,9 +13,9 @@ var user = From<Db>().All<User>().FirstOrDefault(x=>x.Id == 10);
 var order = From<Db>().SqlQuery<Order>(x=>$"SELECT * FROM {x}").As<Order>().First();
 ```
 
-Both `.All<>` and `.SqlQuery<>` are extension (static) methods provided by the feature. They return their own abstractions that you also may use and create own extension methods. 
+Both `.All<>` and `.SqlQuery<>` are extension (static) methods provided by the aspect. They return their own abstractions that you also may use and create own extension methods. 
 
-Example: generic `ById` method performed using ORM feature. My favorite one:
+Example: generic `ById` method performed using ORM aspect. My favorite one:
 
 ```csharp
 

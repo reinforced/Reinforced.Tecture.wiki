@@ -66,7 +66,7 @@ To<Db>().Update(order, x=>x.Users);
 // ...
 ```
 
-It will comply with ORM feature and trigger proper processes in EF Runtime, but in common case that does not work.
+It will comply with ORM aspect and trigger proper processes in EF Runtime, but in common case that does not work.
 
 # Restrict write access
 

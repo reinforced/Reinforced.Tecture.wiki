@@ -73,11 +73,11 @@ It is a builder for `ITecture` instance. It is used to bind channels and configu
 
 # Methods of channel configurator
 
-This information will be helpful if you are going to implement new feature along with runtime.
+This information will be helpful if you are going to implement new aspect along with runtime.
 
 `WithChannel<>` reveals following methods:
 
-- `ForQuery<TFeature>`: registers query-part for particular feature. Consumes query feature instance
-- `ForCommand<TFeature, TCommand1...TCommandN>(TFeature feature, Saver<TCommand1,..., TCommandN> saver)`: registers command feature instance along with corresponding saver instance. Сoherence of particular command feature and it's saver is controlled in compile-time by `Produces<...>` interface. So your command feature must implement `Produces<Command1,...,CommandN>` and your saver must inherit `SaverBase<Command1,...,CommandN>` of the same commands in exactly the same order to be registered.
+- `ForQuery<TAspect>`: registers query-part for particular aspect. Consumes query aspect instance
+- `ForCommand<TAspect, TCommand1...TCommandN>(TAspect aspect, Saver<TCommand1,..., TCommandN> saver)`: registers command aspect instance along with corresponding saver instance. Сoherence of particular command aspect and it's saver is controlled in compile-time by `Produces<...>` interface. So your command aspect must implement `Produces<Command1,...,CommandN>` and your saver must inherit `SaverBase<Command1,...,CommandN>` of the same commands in exactly the same order to be registered.
 
 

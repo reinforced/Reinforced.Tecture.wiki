@@ -41,9 +41,9 @@ Such test data class reproduces all the responses *sequentially*, step by step. 
 
 ## Query hashes
 
-Test data entries contains hash of the query. It is being computed by feature that was used to produce this query. Hash is needed to check query consistency itself (even if query order seems to be maintained). 
+Test data entries contains hash of the query. It is being computed by aspect that was used to produce this query. Hash is needed to check query consistency itself (even if query order seems to be maintained). 
 
-*Example:* the same setup with services `A` and `B` but you changed some `.Where` criterias. ORM feature will compute the hash of expression and if it is different - test fails again because we cannot be sure that logic works correctly.
+*Example:* the same setup with services `A` and `B` but you changed some `.Where` criterias. ORM aspect will compute the hash of expression and if it is different - test fails again because we cannot be sure that logic works correctly.
 
 ## Commands order
 
@@ -53,7 +53,7 @@ Basically Tecture ensures that commands in trace follows one after another and i
 
 Basic Tecture checks validate command annotation, so it should correspond to it's initial value. It can be disabled by removing `.Basics` call from validation generator configuration ([here](https://github.com/reinforced/Reinforced.Tecture/blob/master/Playground/Reinforced.Samples.ToyFactory.Tests/Infrastructure/TectureCase.cs#L49)).
 
-Default checks for `Add` and `Delete`/`DeletePk` commands validate the state of entity that is being added or deleted. Default checks for SqlStroke validates SQL command checks and parameters... et cetera, et cetera.
+Default checks for `Add` and `Delete`/`DeletePk` commands validate the state of entity that is being added or deleted. Default checks for DirectSql validates SQL command checks and parameters... et cetera, et cetera.
 
 So therefore we have plenty of check places that are basically enough to catch critical or ruining regression changes in business logic. The more tests you create - the more cases you cover - the more stability you have.
 

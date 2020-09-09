@@ -2,7 +2,7 @@
 
 Features define [[channel's|channels]] contract that Tecture forces you to conform with. They do declare *possible channel capabilities*. Technically they define what methods are available after calling `From<Channel>` and `To<Channel>`. Features are pure abstract. Ideal feature does not declare any executable code. But it is still good place to perform syntax sugar around channel's read and write ends (inputs and outputs). Features are delivered as separate NuGet packages and created from scratch. Usually system architect creates new features.
 
-Currently there are 2 features available for Tecture: [ORM](https://github.com/reinforced/Reinforced.Tecture/tree/master/Features/Reinforced.Tecture.Features.Orm) and [SqlStroke](https://github.com/reinforced/Reinforced.Tecture/tree/master/Features/Reinforced.Tecture.Features.SqlStroke).
+Currently there are 2 features available for Tecture: [ORM](https://github.com/reinforced/Reinforced.Tecture/tree/master/Features/Reinforced.Tecture.Features.Orm) and [DirectSql](https://github.com/reinforced/Reinforced.Tecture/tree/master/Features/Reinforced.Tecture.Features.DirectSql).
 
 # Using features with channels
 
@@ -23,19 +23,19 @@ public interface Db1 :
 // Database supporting writing by ORM but querying by direct SQL
 public interface Db2 :
         CommandChannel<Reinforced.Tecture.Features.Orm.Command>,
-        QueryChannel<Reinforced.Tecture.Features.SqlStroke.Query>
+        QueryChannel<Reinforced.Tecture.Features.DirectSql.Query>
     { }
 
 // Database that is impossible to write to - only query by SQL or ORM
 public interface Db3 :
         QueryChannel<Reinforced.Tecture.Features.Orm.Command>,
-        QueryChannel<Reinforced.Tecture.Features.SqlStroke.Query>
+        QueryChannel<Reinforced.Tecture.Features.DirectSql.Query>
     { }
 
 // Database supporting everything
 public interface Db4 :
         CommandQueryChannel<Reinforced.Tecture.Features.Orm.Command, Reinforced.Tecture.Features.Orm.Query>,
-        CommandQueryChannel<Reinforced.Tecture.Features.SqlStroke.Command, Reinforced.Tecture.Features.SqlStroke.Query>
+        CommandQueryChannel<Reinforced.Tecture.Features.DirectSql.Command, Reinforced.Tecture.Features.DirectSql.Query>
     { }
 ```
 

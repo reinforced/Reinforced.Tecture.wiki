@@ -125,11 +125,11 @@ Service contains primary methods to work with channels
 
 ## `From<>` method
 
-This method is invoked with `TChannel` as type parameter. It obtains `Read<TChannel>` object that reveals reading end of the channel. Extension methods for reading from channel will be automatically provided by corresponding [[features]].
+This method is invoked with `TChannel` as type parameter. It obtains `Read<TChannel>` object that reveals reading end of the channel. Extension methods for reading from channel will be automatically provided by corresponding [[aspects]].
 
 ## `To<>` method
 
-This method is invoked with `TChannel` as type parameter. It obtains `Write<TChannel>` object that reveals writing (commands) end of the channel. Extension methods for reading from channel will be automatically provided by corresponding [[features]].
+This method is invoked with `TChannel` as type parameter. It obtains `Write<TChannel>` object that reveals writing (commands) end of the channel. Extension methods for reading from channel will be automatically provided by corresponding [[aspects]] (with correspondence to used service tooling).
 
 Methods `From<>` and `To<>` are lightweight, so can be safely called as much as needed. 
 

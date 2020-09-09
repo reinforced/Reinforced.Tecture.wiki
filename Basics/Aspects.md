@@ -1,41 +1,41 @@
 # The concept
 
-Features define [[channel's|channels]] contract that Tecture forces you to conform with. They do declare *possible channel capabilities*. Technically they define what methods are available after calling `From<Channel>` and `To<Channel>`. Features are pure abstract. Ideal feature does not declare any executable code. But it is still good place to perform syntax sugar around channel's read and write ends (inputs and outputs). Features are delivered as separate NuGet packages and created from scratch. Usually system architect creates new features.
+Aspects define [[channel's|channels]] contract that Tecture forces you to conform with. They do declare *possible channel capabilities*. Technically they define what methods are available after calling `From<Channel>` and `To<Channel>`. Aspects are pure abstract. Ideal aspect does not declare any executable code. But it is still good place to perform syntax sugar around channel's read and write ends (inputs and outputs). Aspects are delivered as separate NuGet packages and created from scratch. Usually system architect creates new aspects.
 
-Currently there are 2 features available for Tecture: [ORM](https://github.com/reinforced/Reinforced.Tecture/tree/master/Features/Reinforced.Tecture.Features.Orm) and [DirectSql](https://github.com/reinforced/Reinforced.Tecture/tree/master/Features/Reinforced.Tecture.Features.DirectSql).
+Currently there are 2 aspects available for Tecture: [ORM](https://github.com/reinforced/Reinforced.Tecture/tree/master/Aspects/Reinforced.Tecture.Aspects.Orm) and [DirectSql](https://github.com/reinforced/Reinforced.Tecture/tree/master/Aspects/Reinforced.Tecture.Aspects.DirectSql).
 
-# Using features with channels
+# Using aspects with channels
 
-Features do supply `Command` and `Query` classes from their root. These classes are intended to implement common feature's functionality that is usually hidden from feature users by `protected` and `internal` interfaces. See [example of feature code](https://github.com/reinforced/Reinforced.Tecture/tree/master/Features/Reinforced.Tecture.Features.Orm) (O/RM feature). If you act as feature consumer (means: you want to just use feature) then *you don't have* to care about feature internals. Just connect it to your channel by extending channel's interface with either:
-- `CommandChannel<_Command_>` - where `_Command_` is a feature of `Command` class. This allows you to use *write* capabilities of the channel
-- `QueryChannel<_Query_>` - where `_Query_` is  a feature `Query` class. This allows you to use *read* capabilities of the channel
+Aspects do supply `Command` and `Query` classes from their root. These classes are intended to implement common aspect's functionality that is usually hidden from aspect users by `protected` and `internal` interfaces. See [example of aspect code](https://github.com/reinforced/Reinforced.Tecture/tree/master/Aspects/Reinforced.Tecture.Aspects.Orm) (O/RM aspect). If you act as aspect consumer (means: you want to just use aspect) then *you don't have* to care about aspect internals. Just connect it to your channel by extending channel's interface with either:
+- `CommandChannel<_Command_>` - where `_Command_` is a aspect of `Command` class. This allows you to use *write* capabilities of the channel
+- `QueryChannel<_Query_>` - where `_Query_` is  a aspect `Query` class. This allows you to use *read* capabilities of the channel
 - `CommandQueryChannel<_Command_,_Query_>` - just both of above combined
 
-You can connect as much features to your channel as you want. Examples:
+You can connect as much aspects to your channel as you want. Examples:
 
 ```csharp
 
 // Database supporting reading and writing through ORM
 public interface Db1 :
-        CommandQueryChannel<Reinforced.Tecture.Features.Orm.Command, Reinforced.Tecture.Features.Orm.Query>
+        CommandQueryChannel<Reinforced.Tecture.Aspects.Orm.Command, Reinforced.Tecture.Aspects.Orm.Query>
     { }
 
 // Database supporting writing by ORM but querying by direct SQL
 public interface Db2 :
-        CommandChannel<Reinforced.Tecture.Features.Orm.Command>,
-        QueryChannel<Reinforced.Tecture.Features.DirectSql.Query>
+        CommandChannel<Reinforced.Tecture.Aspects.Orm.Command>,
+        QueryChannel<Reinforced.Tecture.Aspects.DirectSql.Query>
     { }
 
 // Database that is impossible to write to - only query by SQL or ORM
 public interface Db3 :
-        QueryChannel<Reinforced.Tecture.Features.Orm.Command>,
-        QueryChannel<Reinforced.Tecture.Features.DirectSql.Query>
+        QueryChannel<Reinforced.Tecture.Aspects.Orm.Command>,
+        QueryChannel<Reinforced.Tecture.Aspects.DirectSql.Query>
     { }
 
 // Database supporting everything
 public interface Db4 :
-        CommandQueryChannel<Reinforced.Tecture.Features.Orm.Command, Reinforced.Tecture.Features.Orm.Query>,
-        CommandQueryChannel<Reinforced.Tecture.Features.DirectSql.Command, Reinforced.Tecture.Features.DirectSql.Query>
+        CommandQueryChannel<Reinforced.Tecture.Aspects.Orm.Command, Reinforced.Tecture.Aspects.Orm.Query>,
+        CommandQueryChannel<Reinforced.Tecture.Aspects.DirectSql.Command, Reinforced.Tecture.Aspects.DirectSql.Query>
     { }
 ```
 

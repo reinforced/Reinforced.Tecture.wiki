@@ -1,6 +1,6 @@
 # The concept
 
-Aspects define [[channel's|channels]] contract that Tecture forces you to conform with. They do declare *possible channel capabilities*. Technically they define what methods are available after calling `From<Channel>` and `To<Channel>`. Aspects are pure abstract. Ideal aspect does not declare any executable code. But it is still good place to perform syntax sugar around channel's read and write ends (inputs and outputs). Aspects are delivered as separate NuGet packages and created from scratch. Usually system architect creates new aspects.
+Aspects define [[channel's|channels]] contract that Tecture forces you to conform with. They do declare *possible channel capabilities*. Technically they define what methods are available after calling `From<Channel>` and `To<Channel>`. Features are pure abstract. Ideal feature does not declare any executable code. But it is still good place to perform syntax sugar around channel's read and write ends (inputs and outputs). Features are delivered as separate NuGet packages and created from scratch. Usually system architect creates new features.
 
 Currently there are 2 aspects available for Tecture: [ORM](https://github.com/reinforced/Reinforced.Tecture/tree/master/Aspects/Reinforced.Tecture.Aspects.Orm) and [DirectSql](https://github.com/reinforced/Reinforced.Tecture/tree/master/Aspects/Reinforced.Tecture.Aspects.DirectSql).
 

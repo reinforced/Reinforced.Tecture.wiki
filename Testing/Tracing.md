@@ -15,7 +15,7 @@ Using information from `Trace` you can [[catch test data, serialize it into C# c
 
 Tecture trace is not intended to contain any *technical* information regarding to what is happening. It should not contain records about initialization of something, calling of methods etc. It should contain brief explanation of *what is being _sent to_ and _received from_ external systems*. So trace will give you information about what will go to database, message queue, e-mail and so on at the end. It does reveal information about *what* decisions were taken by your code, but should *not* explain how these decisions were made. 
 
-# Trace explanatio example
+# Trace explanation example
 
 ```
 1. [ ->] 	[TEST DATA] check unit existence

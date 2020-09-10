@@ -66,13 +66,7 @@ namespace Namespace.Of.My.Tests
 				flow.Then<Save>();
 				flow.Then<Update>
 				(
-					Update<MeasurementUnit>(x=>
-					{ 
-						if (x.Name != @"Kilo") return false;
-						if (x.ShortName != @"kg") return false;
-						if (x.Id != 42) return false;
-						return true;
-					}, @"")
+					Update<MeasurementUnit>(new Dictionary<String, Object>() {  { @"Name", @"Kilo" } ,  { @"ShortName", @"kg" }  } , @"")
 				);
 				flow.Then<Save>();
 				flow.Then<DeletePk>

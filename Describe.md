@@ -78,8 +78,8 @@ var resources = From<Db>()
 So the trace explanation be like:
 ```
 ...
-N. [QRY] check resource existence: 'False' obtained
-N. [QRY] obtain all resources with quantity more than 50: 10 results obtained
+N. [ ->] check resource existence: 'False' obtained
+N. [ ->] obtain all resources with quantity more than 50: 10 results obtained
 ...
 ```
 
@@ -117,8 +117,8 @@ using (var c = Cycle("adding products"))
 And trace explanation be like :
 
 ```
-N. [CYC] Cycle of adding products
+N. [ { ] Cycle of adding products
 N. [ADD] Add Product 
-N. [ITR] --- Cycle iteration ---
-N. [CEND] adding products ends in X iterations and produces Y commands
+N. [ { ] --- Cycle iteration ---
+N. [ . ] adding products ends in X iterations and produces Y commands
 ```

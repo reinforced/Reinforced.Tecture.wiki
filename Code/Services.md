@@ -32,7 +32,7 @@ For example: ORM aspect has ability to add entities and, finally insert them int
 Consider this example:
 
 ```csharp
-//                                          |        T O O L I N G       |
+//                                        |        T O O L I N G        |
 public class SomeService : TectureService< Adds<Product>, Deletes<Order> >
 {
 	private SomeService() { }

@@ -5,7 +5,7 @@ Service contains application logic. Logic is a sequence of computations that pro
 **Example:** service responsible for `Orders` has business logic method that takes `orderId` and sends to DB SQL code that calls stored procedure performing clearing.
 
 ```csharp
-public class Orders : TectureService<Order>, INoContext
+public class Orders : TectureService<Order>
     {
         private Orders() { }
 
@@ -33,9 +33,9 @@ Consider this example:
 
 ```csharp
 //                                          |        T O O L I N G       |
-public class OrdersService : TectureService< Adds<Product>,Deletes<Order> >, INoContext
+public class SomeService : TectureService< Adds<Product>, Deletes<Order> >
 {
-	private SeriousService() { }
+	private SomeService() { }
 
 	public void DoBusinessLogic()
 	{
@@ -72,14 +72,14 @@ Service can be invoked using `Do<_Service_>` method where `_Service_` is a *type
 **Example:** invoking one service from another service:
 
 ```csharp
-public class B : TectureService<Blueprint>, INoContext
+public class B : TectureService<Blueprint>
 {
 	private B() { }
 
 	public void DoLogicB() { /*...*/ }
 }
 
-public class A : TectureService<Blueprint>, INoContext
+public class A : TectureService<Blueprint>
 {
 	private A() { }
 

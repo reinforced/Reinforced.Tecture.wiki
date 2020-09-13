@@ -40,3 +40,23 @@ public interface Db4 :
 ```
 
 Notice `Db3` channel. Comment says "it is impossible to write to it". It means that you *technically* will not have tools to write into this DB. If you try - you will get *compile-time* error.
+
+# Aspects in [[services]]
+
+Aspects define set of [[commands]] available for particular channel. Moreover, it defines *service toolings* that can restrict aspect functionality available inside of particular service *in compile-time*. 
+
+**Example:** [ORM aspect](https://github.com/reinforced/Reinforced.Tecture/tree/master/Aspects/Reinforced.Tecture.Aspects.Orm) provides toolings `Adds<>`, `Deletes<>`, `Updates<>`. They are used to restrict corresponding write operations within particular service:
+
+```csharp
+public class SomeService : TectureService< Adds<Product, OrderLine>, Updates<Order> >
+{                                               ^
+    public void CreateOrder()                   |
+    {                                           |
+        To<Db>().Add(new Gizmo() { ... });  // Gizmo is not mentioned here
+                                            // so this line will produce
+                                            // compile-time error
+    }
+}
+```
+
+Service toolings mechanism is actually meta-object protocol provided by aspect that helps you to organize and control write operations across your application's code in compile-time.

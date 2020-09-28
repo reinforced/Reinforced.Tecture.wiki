@@ -65,9 +65,9 @@ Inheritance of Tecture services considered to be a bad practice. Avoid it if pos
 
 # Invoking service
 
-Service can be invoked using `Do<_Service_>` method where `_Service_` is a *type* of service that you want to invoke. The `Do<>` method is available from 2 places:
+Service can be invoked using `Let<_Service_>` method where `_Service_` is a *type* of service that you want to invoke. The `Let<>` method is available from 2 places:
 - `ITecture` instance to invoke Tecture service from outer world. See [[integration|Ioc]] section in order to understand how to invoke your Tecture service, e.g. from your ASP.NET MVC application
-- Also `Do<>` method exists withing each service. Its purpose is to allow inter-communication between services (to invoke one service from another).
+- Also `Let<>` method exists withing each service. Its purpose is to allow inter-communication between services (to invoke one service from another).
 
 **Example:** invoking one service from another service:
 
@@ -85,7 +85,7 @@ public class A : TectureService<Blueprint>
 
 	public void DoLogicA()
 	{
-		Do<B>().DoLogicB();
+		Let<B>().DoLogicB();
 	}
 }
 ```
@@ -104,7 +104,7 @@ public class OrdersController : ApiController
 
 	public ActionResult PerformActionWithOrder(int id)
 	{
-		_tecture.Do<Orders>().PerformAction(id);
+		_tecture.Let<Orders>().PerformAction(id);
 		_tecture.Save();
 
 		return Ok();
@@ -114,7 +114,7 @@ public class OrdersController : ApiController
 
 # Service lifetime
 
-- Tecture service instance is being created on demand when `Do<>` from this service as type parameter is invoked for the first time. 
+- Tecture service instance is being created on demand when `Let<>` from this service as type parameter is invoked for the first time. 
 - Tecture service is disposed when entire `ITecture` instance is disposed. So if you define `ITecture` within per-request lifetime scope then all tecture services will exist within this scope. Not more, not less. 
 
 Keep this information in mind when defining private variables within service.

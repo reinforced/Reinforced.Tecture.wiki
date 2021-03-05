@@ -1,6 +1,6 @@
 Welcome to **Reinforced.Tecture** documentation. This is guide through main Tecture concepts and features. 
 
-Reinforced.Tecture is framework that provides ready-to-use enterprise application architecture pattern aimed to reduce amount of code, improve stability and develop healthy testing infrastructure. Tecture does not invent anything completely new - just combines the most efficient architectural techniques involving C# language killer feature to achieve its goals. This documentation explains core ideas and allows you to discover Tecture and use it with maximum effort.
+Reinforced.Tecture is framework that provides ready-to-use enterprise application architecture pattern aimed to reduce amount of code, improve stability and develop healthy testing infrastructure. Tecture does not invent anything completely new - just combines the most efficient architectural techniques involving C# language killer features to achieve its goals. This documentation explains core ideas and allows you to discover Tecture and use it with maximum effort.
 
 Documentation is short and best to be read *from the top to the bottom*.
 
